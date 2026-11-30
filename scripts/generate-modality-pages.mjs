@@ -62,18 +62,37 @@ ${classes.map(([time, , className]) => `              <li><time>${time}</time><s
       </section>`;
 }
 
-function renderTeachers(modality) {
+function renderTeachers(modality, hasTeacherBio) {
   if (!modality.teacherIds?.length) return "";
 
-  return `      <section class="section modality-teachers" aria-labelledby="professores-title">
+  return `      <section class="section modality-teachers"${hasTeacherBio ? ' id="professores"' : ""} aria-labelledby="professores-title">
         <div class="section-heading">
           <p class="eyebrow">Quem acompanha seu treino</p>
-          <h2 id="professores-title">Orientação presente em cada etapa.</h2>
+          <h2 id="professores-title">${hasTeacherBio ? `Professor de ${escapeHtml(modality.name)}` : "Orientação presente em cada etapa."}</h2>
         </div>
         <div class="modality-teachers-grid">
 ${modality.teacherIds.map((id) => {
   const teacher = teachers[id];
   if (!teacher) throw new Error(`Professor não encontrado: ${id}`);
+  if (teacher.bio) {
+    const { imageWidth, imageHeight, imageCredit, paragraphs, achievements } = teacher.bio;
+    return `          <article class="modality-teacher-card modality-teacher-card-with-bio">
+            <figure class="teacher-action-photo">
+              <img src="..${teacher.image}" alt="${escapeHtml(teacher.alt)}" width="${imageWidth}" height="${imageHeight}" loading="lazy" decoding="async" />
+              <figcaption>Foto: ${escapeHtml(imageCredit)}</figcaption>
+            </figure>
+            <div class="modality-teacher-bio">
+              <h3>${escapeHtml(teacher.name)}</h3>
+${paragraphs.map((paragraph) => `              <p>${escapeHtml(paragraph)}</p>`).join("\n")}
+            </div>
+            <div class="modality-teacher-achievements">
+              <h4>Conquistas</h4>
+              <ul>
+${achievements.map((achievement) => `                <li>${escapeHtml(achievement)}</li>`).join("\n")}
+              </ul>
+            </div>
+          </article>`;
+  }
   return `          <article class="modality-teacher-card">
             <img src="..${teacher.image}" alt="${escapeHtml(teacher.alt)}" width="160" height="160" loading="lazy" decoding="async"${teacher.imagePosition ? ` style="object-position: ${escapeHtml(teacher.imagePosition)};"` : ""} />
             <div><p>${escapeHtml(teacher.area)}</p><h3>${escapeHtml(teacher.name)}</h3><p>${escapeHtml(teacher.summary)}</p></div>
@@ -207,6 +226,8 @@ function renderPage(modality) {
   const url = pageUrl(modality.slug);
   const whatsapp = whatsappUrl(modality);
   const socialImage = modality.heroImage?.src ?? site.logo;
+  const hasTeacherBio = modality.teacherIds?.some((id) => teachers[id]?.bio);
+  const stylesVersion = hasTeacherBio ? 25 : (modality.heroImage ? 19 : 17);
   const schemas = [
     ...(modality.interestOnly ? [] : [{
       "@context": "https://schema.org",
@@ -262,7 +283,7 @@ ${generatedNote}
     <script type="application/ld+json">${jsonLd(schemas)}</script>
     <script>document.documentElement.classList.add("js");</script>
 ${renderFontHead("../")}
-    <link rel="stylesheet" href="../styles.css?v=${modality.heroImage ? "19" : "17"}" />
+    <link rel="stylesheet" href="../styles.css?v=${stylesVersion}" />
   </head>
   <body class="modality-page" data-modality="${escapeHtml(modality.name)}">
 ${renderHeader(modality, whatsapp)}
@@ -299,7 +320,7 @@ ${renderSchedule(modality)}
         <p class="method-intro">${escapeHtml(modality.method)}</p>
       </section>
 
-${renderTeachers(modality)}      <section class="section location-section" id="localizacao" aria-labelledby="localizacao-title">
+${renderTeachers(modality, hasTeacherBio)}      <section class="section location-section" id="localizacao" aria-labelledby="localizacao-title">
         <div><p class="eyebrow">Onde treinar</p><h2 id="localizacao-title">ECVO no Valentina, João Pessoa.</h2></div>
         <div><p class="method-intro">${escapeHtml(site.fullName)}<br />${escapeHtml(site.address)}<br />${escapeHtml(site.neighborhood)} · ${escapeHtml(site.locality)}, ${escapeHtml(site.region)} · CEP ${escapeHtml(site.postalCode)}<br />Ponto de referência: ${escapeHtml(site.reference)}</p><a class="button secondary" href="${site.mapUrl}" target="_blank" rel="noopener" data-track="map_click" data-cta-position="location">Abrir localização no mapa <span class="sr-only">(abre em nova aba)</span></a></div>
       </section>

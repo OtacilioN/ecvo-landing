@@ -1080,6 +1080,32 @@ h3 {
   margin-top: 16px;
 }
 
+.professor-profile-landscape {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+}
+
+.professor-profile-landscape .card-link {
+  justify-self: start;
+}
+
+.teacher-action-photo {
+  margin: 0;
+}
+
+.teacher-action-photo img {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.teacher-action-photo figcaption {
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin: 8px 12px 0;
+  text-align: right;
+}
+
 /* ---------- Trabalhe conosco ---------- */
 .careers-section {
   overflow: clip;
@@ -1933,7 +1959,7 @@ h3 {
 .modality-teachers-grid {
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   margin-top: 32px;
 }
 
@@ -1972,6 +1998,59 @@ h3 {
 .modality-teacher-card h3 {
   font-size: 1.22rem;
   margin: 6px 0 8px;
+}
+
+.modality-teacher-card-with-bio {
+  align-items: start;
+  gap: clamp(20px, 3vw, 32px);
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(14px, 3vw, 32px);
+}
+
+.modality-teacher-card-with-bio .teacher-action-photo img {
+  aspect-ratio: auto;
+  height: auto;
+  width: 100%;
+}
+
+.modality-teacher-bio h3 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin: 0 0 12px;
+}
+
+.modality-teacher-bio p + p {
+  margin-top: 12px;
+}
+
+.modality-teacher-achievements {
+  border-top: 1px solid var(--line);
+  grid-column: 1 / -1;
+  padding-top: 16px;
+}
+
+.modality-teacher-achievements h4 {
+  margin: 0 0 8px;
+}
+
+.modality-teacher-achievements ul {
+  color: var(--muted);
+  margin: 0;
+  padding-inline-start: 1.25em;
+}
+
+@media (min-width: 760px) {
+  .modality-teacher-card-with-bio {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  }
+
+  .modality-teacher-achievements ul {
+    columns: 2;
+    column-gap: 32px;
+  }
+
+  .modality-teacher-achievements li {
+    break-inside: avoid;
+  }
 }
 
 .modality-schedule {
@@ -2507,12 +2586,12 @@ footer {
     padding-top: 232px;
   }
 
-  .modality-teacher-card {
+  .modality-teacher-card:not(.modality-teacher-card-with-bio) {
     align-items: start;
     grid-template-columns: 88px 1fr;
   }
 
-  .modality-teacher-card img {
+  .modality-teacher-card:not(.modality-teacher-card-with-bio) img {
     height: 88px;
     width: 88px;
   }

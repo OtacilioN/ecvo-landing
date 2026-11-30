@@ -8,7 +8,7 @@ import { testimonials } from "../data/testimonials.mjs";
 const root = resolve(import.meta.dirname, "..");
 const failures = [];
 const retiredReferencePattern = new RegExp("d[ií]namos?\\s+suplementos", "i");
-const activeTeacherNames = [teachers.vinicius.name, "Prof. Oyama", "Sensei Adriano"];
+const activeTeacherNames = [teachers.vinicius.name, "Prof. Oyama", "Sensei Adriano", "Prof. Ewerton"];
 const teachersOnHold = ["Prof. Anderson", "Prof. Dimitri", "Prof. Rodrigo", "Prof. Sauro"];
 const modalitiesWithoutPublishedSchedule = [
   "kickboxing-funcional-aeroboxe-joao-pessoa",
@@ -48,7 +48,7 @@ expect(home.includes(`<meta property="og:title" content="${site.homeTitle}" />`)
 expect(home.includes(`<meta name="twitter:title" content="${site.homeTitle}" />`), "index.html: Twitter title deve ser igual ao title geral");
 expect(home.includes(`<h1 id="hero-title">${site.positioning}</h1>`), "index.html: H1 deve apresentar a ECVO como escola de lutas e artes marciais sem animação que atrase o LCP");
 expect(!home.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0].includes("data-reveal"), "index.html: conteúdo inicial do hero não pode ficar oculto por animação");
-expect(homeHead.includes('rel="preload" as="style" href="styles.css?v=24"'), "index.html: CSS principal deve ser carregado sem bloquear a renderização");
+expect(/rel="preload" as="style" href="styles\.css\?v=\d+"/.test(homeHead), "index.html: CSS principal deve ser carregado sem bloquear a renderização");
 expect(homeBusiness?.description?.startsWith(site.positioning), "index.html: LocalBusiness deve começar pelo posicionamento geral da ECVO");
 expect(homeBusiness?.address?.streetAddress === site.address, "index.html: streetAddress deve usar o endereço canônico");
 expect(homeBusiness?.address?.postalCode === site.postalCode, "index.html: postalCode deve usar o CEP canônico");
@@ -103,11 +103,13 @@ const publicTeacherSection = home.match(/<section class="section professores"[\s
 const publicHomeSchedule = home.match(/<!-- schedule:start -->([\s\S]*?)<!-- schedule:end -->/)?.[1] ?? "";
 const publishedClasses = schedule.flatMap(({ classes }) => classes);
 
-expect(Object.keys(teachers).length === 3, "data/ecvo-content.mjs: deve manter três professores ativos");
-expect((publicTeacherSection.match(/class="professor-profile(?:\s|\")/g) || []).length === 3, "index.html: deve exibir exatamente três professores");
+expect(Object.keys(teachers).length === activeTeacherNames.length, "data/ecvo-content.mjs: quantidade de professores ativos incorreta");
+expect((publicTeacherSection.match(/class="professor-profile(?:\s|\")/g) || []).length === activeTeacherNames.length, "index.html: quantidade de professores ativos incorreta");
 for (const teacherName of activeTeacherNames) {
   expect(publicTeacherSection.includes(teacherName), `index.html: ${teacherName} deve permanecer na seção de professores`);
 }
+expect(normalizeWhitespace(publicTeacherSection).includes(teachers.ewerton.summary), "index.html: resumo do professor Ewerton fora de sincronia");
+expect(publicTeacherSection.includes('href="/jiu-jitsu-joao-pessoa/#professores"'), "index.html: link para a biografia do professor Ewerton ausente");
 for (const teacher of Object.values(teachers)) {
   await access(resolve(root, teacher.image.slice(1))).catch(() => {
     failures.push(`data/ecvo-content.mjs: foto de ${teacher.name} não encontrada: ${teacher.image}`);
@@ -116,16 +118,17 @@ for (const teacher of Object.values(teachers)) {
 for (const teacherName of teachersOnHold) {
   expect(!home.includes(teacherName), `index.html: ${teacherName} não deve aparecer publicamente`);
 }
-expect(publishedClasses.length === 28, "data/ecvo-content.mjs: a grade confirmada deve conter 28 aulas");
+expect(publishedClasses.length === 30, "data/ecvo-content.mjs: a grade confirmada deve conter 30 aulas");
 expect(publishedClasses.every((entry) => entry.length === 3), "data/ecvo-content.mjs: horários públicos não devem armazenar nome de professor");
 expect((publicHomeSchedule.match(/class="aula"/g) || []).length === publishedClasses.length, "index.html: grade pública fora de sincronia com a fonte");
 expect((publicHomeSchedule.match(/class="dia"/g) || []).length === schedule.length, "index.html: quantidade de dias da grade fora de sincronia");
 expect(!publicHomeSchedule.includes("aula-prof"), "index.html: grade não deve exibir nome de professor");
 expect(home.includes('<li data-mod="karate">Krav Maga</li>'), "index.html: legenda da grade deve incluir Krav Maga");
 expect(home.includes('<li data-mod="jiujitsu">JiuJitsu/NoGi</li>'), "index.html: legenda deve incluir JiuJitsu/NoGi");
+expect(home.includes('<li data-mod="jiujitsu">Jiu-Jitsu Kids</li>'), "index.html: legenda deve incluir Jiu-Jitsu Kids");
 expect(home.includes('<li data-mod="boxe">Boxe</li>'), "index.html: legenda da grade deve incluir Boxe");
 expect((publicHomeSchedule.match(/data-mod="boxe"[^>]*><span class="aula-hora">19:00<\/span><span class="aula-info"><span class="aula-nome">Boxe<\/span>/g) || []).length === 3, "index.html: grade deve incluir três aulas de Boxe às 19:00");
-expect((publicHomeSchedule.match(/data-mod="jiujitsu"/g) || []).length === 2, "index.html: grade deve incluir duas entradas de JiuJitsu/NoGi");
+expect((publicHomeSchedule.match(/data-mod="jiujitsu"[^>]*><span class="aula-hora">18:00<\/span><span class="aula-info"><span class="aula-nome">Jiu-Jitsu Kids<\/span>/g) || []).length === 2, "index.html: grade deve incluir duas aulas de Jiu-Jitsu Kids às 18:00");
 expect((publicHomeSchedule.match(/<span class="aula-nome">JiuJitsu\/NoGi<\/span>/g) || []).length === 2, "index.html: Jiu-Jitsu e NoGi devem compartilhar as duas entradas da grade");
 expect((publicHomeSchedule.match(/data-mod="karate"[^>]*><span class="aula-hora">21:00<\/span><span class="aula-info"><span class="aula-nome">Krav Maga<\/span>/g) || []).length === 2, "index.html: Krav Maga deve usar o destaque visual correto nas duas aulas");
 expect(!modalitiesWithoutPublishedSchedule.some((slug) => publishedClasses.some(([, slugs]) => slugs.split(" ").includes(slug))), "data/ecvo-content.mjs: modalidade sem grade confirmada não pode ter horário publicado");
@@ -147,16 +150,18 @@ for (const day of ["Terça", "Quinta"]) {
   expect(dayClasses.some(([time, slug]) => time === "10:00" && slug === "karate-turma-kids-joao-pessoa"), `data/ecvo-content.mjs: Karatê - Turma Kids deve ter aula na ${day} às 10:00`);
   expect(dayClasses.some(([time, slug]) => time === "15:00" && slug === "karate-turma-kids-joao-pessoa"), `data/ecvo-content.mjs: Karatê - Turma Kids deve ter aula na ${day} às 15:00`);
   expect(dayClasses.some(([time, slug]) => time === "21:00" && slug === "krav-maga-joao-pessoa"), `data/ecvo-content.mjs: Krav Maga deve ter aula na ${day} às 21:00`);
+  expect(dayClasses.some(([time, slug, name]) => time === "18:00" && slug === "jiu-jitsu-joao-pessoa" && name === "Jiu-Jitsu Kids"), `data/ecvo-content.mjs: Jiu-Jitsu Kids deve ter aula na ${day} às 18:00`);
   expect(dayClasses.some(([time, slug]) => time === "19:00" && slug === "jiu-jitsu-joao-pessoa nogi-joao-pessoa"), `data/ecvo-content.mjs: Jiu-Jitsu deve ter aula na ${day} às 19:00`);
   expect(dayClasses.some(([time, slug]) => time === "20:00" && slug === "muay-thai-joao-pessoa"), `data/ecvo-content.mjs: Muay Thai deve ter aula na ${day} às 20:00`);
 }
-for (const slug of ["jiu-jitsu-joao-pessoa", "nogi-joao-pessoa", "muay-thai-joao-pessoa"]) {
-  expect(publishedClasses.filter(([, slugs]) => slugs.split(" ").includes(slug)).length === 2, `data/ecvo-content.mjs: ${slug} deve ter duas aulas publicadas`);
+for (const [slug, classCount] of [["jiu-jitsu-joao-pessoa", 4], ["nogi-joao-pessoa", 2], ["muay-thai-joao-pessoa", 2]]) {
+  expect(publishedClasses.filter(([, slugs]) => slugs.split(" ").includes(slug)).length === classCount, `data/ecvo-content.mjs: ${slug} deve ter ${classCount} aulas publicadas`);
 }
 for (const slug of ["jiu-jitsu-joao-pessoa", "nogi-joao-pessoa"]) {
   const modality = modalities.find((item) => item.slug === slug);
   expect(modality && !modality.interestOnly, `data/ecvo-content.mjs: ${slug} deve estar ativo`);
-  expect(!modality?.teacherIds?.length, `data/ecvo-content.mjs: ${slug} não deve divulgar professor`);
+  const expectedTeacherIds = slug === "jiu-jitsu-joao-pessoa" ? ["ewerton"] : [];
+  expect(JSON.stringify(modality?.teacherIds ?? []) === JSON.stringify(expectedTeacherIds), `data/ecvo-content.mjs: professor associado a ${slug} incorreto`);
   expect(!recruitment.roles.includes(modality?.name) && !careersSection.includes(modality?.name), `index.html: ${slug} não deve anunciar vaga de professor`);
 }
 const kravMagaClasses = publishedClasses.filter(([, slugs]) => slugs.split(" ").includes("krav-maga-joao-pessoa"));
@@ -247,9 +252,18 @@ for (const modality of modalities) {
   }
   if (["jiu-jitsu-joao-pessoa", "nogi-joao-pessoa"].includes(modality.slug)) {
     expect(html.includes("Agendar primeira aula") && html.includes("modality-schedule-grid"), `${relativePath}: ${modality.name} deve permitir agendamento e exibir grade`);
-    expect(!/professor|Samuel|em definição|registrar meu interesse/i.test(html), `${relativePath}: não deve divulgar ou sinalizar professor nem estado de interesse`);
+    expect(!/Samuel|em definição|registrar meu interesse/i.test(html), `${relativePath}: não deve divulgar professor anterior nem estado de interesse`);
     expect((html.match(/<time>19:00<\/time>/g) || []).length === 2 && html.includes("<h3>Terça</h3>") && html.includes("<h3>Quinta</h3>"), `${relativePath}: ${modality.name} deve exibir terça e quinta às 19:00`);
+    const kidsClasses = html.match(/<time>18:00<\/time><span><strong>Jiu-Jitsu Kids<\/strong>/g) ?? [];
+    const expectedKidsClasses = modality.slug === "jiu-jitsu-joao-pessoa" ? 2 : 0;
+    expect(kidsClasses.length === expectedKidsClasses, `${relativePath}: quantidade incorreta de aulas de Jiu-Jitsu Kids às 18:00`);
     expect(whatsappLinks.every((link) => decodeURIComponent(link).includes("primeiro treino")), `${relativePath}: WhatsApp deve tratar de primeiro treino`);
+  }
+  if (modality.slug === "jiu-jitsu-joao-pessoa") {
+    const teacher = teachers.ewerton;
+    expect(html.includes('class="section modality-teachers" id="professores"'), `${relativePath}: âncora da biografia ausente`);
+    expect(html.includes(`src="..${teacher.image}"`) && html.includes(teacher.bio.imageCredit), `${relativePath}: foto ou crédito do professor ausente`);
+    expect(teacher.bio.achievements.every((achievement) => html.includes(`<li>${achievement}</li>`)), `${relativePath}: lista de conquistas do professor incompleta`);
   }
   expect(schemas.some((schema) => schema['@type'] === 'BreadcrumbList'), `${relativePath}: BreadcrumbList JSON-LD ausente`);
   const faqSchema = schemas.find((schema) => schema['@type'] === 'FAQPage');

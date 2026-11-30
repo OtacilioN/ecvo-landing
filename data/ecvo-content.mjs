@@ -72,7 +72,34 @@ export const teachers = {
     alt: "Sensei Adriano, professor de Karatê e Krav Maga da ECVO",
     summary: "Com quase 40 anos de trajetória nas artes marciais, Sensei Adriano é faixa-preta de Karatê e marrom G5 de Krav Maga. Seu ensino valoriza equilíbrio, segurança, disciplina e autodefesa.",
   },
-
+  ewerton: {
+    name: "Prof. Ewerton",
+    area: "Jiu-Jitsu",
+    image: "/assets/profEwerton.webp",
+    alt: "Dois atletas disputam uma luta de Jiu-Jitsu sem quimono no tatame.",
+    summary: "Há 11 anos no Jiu-Jitsu, Ewerton é sete vezes campeão paraibano, bicampeão do Spring Internacional e vice-campeão sul-americano da CBJJ.",
+    bio: {
+      imageWidth: 1080,
+      imageHeight: 691,
+      imageCredit: "Ilan Pellenberg",
+      paragraphs: [
+        "São 11 anos de dedicação, disciplina e muitas batalhas dentro e fora do tatame. Por trás de cada conquista houve treinos intensos, renúncias, dificuldades, derrotas e, principalmente, muita vontade de evoluir.",
+        "Cada conquista representa um pedaço dessa caminhada. Continuo com os pés no chão, buscando evoluir todos os dias e levando comigo o que o Jiu-Jitsu me ensinou: respeito, humildade, disciplina e perseverança. Ainda tenho muito a conquistar. Oss!",
+      ],
+      achievements: [
+        "7 vezes campeão paraibano",
+        "2 vezes campeão do Spring Internacional",
+        "Campeão do Bad Boy Internacional",
+        "Campeão do Cinturão Guararapes",
+        "Campeão do Grand Slam Nordeste",
+        "Campeão do Cinturão Khan Fighter",
+        "Campeão da Copa União",
+        "Vice-campeão sul-americano da CBJJ",
+        "Campeão da Copa Pódio",
+        "Campeão do Super Pro",
+      ],
+    },
+  },
 };
 
 export const schedule = [
@@ -87,6 +114,7 @@ export const schedule = [
   { day: "Terça", classes: [
     ["10:00", "karate-turma-kids-joao-pessoa", "Karatê - Turma Kids"],
     ["15:00", "karate-turma-kids-joao-pessoa", "Karatê - Turma Kids"],
+    ["18:00", "jiu-jitsu-joao-pessoa", "Jiu-Jitsu Kids"],
     ["19:00", "jiu-jitsu-joao-pessoa nogi-joao-pessoa", "JiuJitsu/NoGi"],
     ["20:00", "muay-thai-joao-pessoa", "Muay Thai"],
     ["21:00", "krav-maga-joao-pessoa", "Krav Maga"],
@@ -102,6 +130,7 @@ export const schedule = [
   { day: "Quinta", classes: [
     ["10:00", "karate-turma-kids-joao-pessoa", "Karatê - Turma Kids"],
     ["15:00", "karate-turma-kids-joao-pessoa", "Karatê - Turma Kids"],
+    ["18:00", "jiu-jitsu-joao-pessoa", "Jiu-Jitsu Kids"],
     ["19:00", "jiu-jitsu-joao-pessoa nogi-joao-pessoa", "JiuJitsu/NoGi"],
     ["20:00", "muay-thai-joao-pessoa", "Muay Thai"],
     ["21:00", "krav-maga-joao-pessoa", "Krav Maga"],
@@ -126,15 +155,16 @@ const firstTraining = [
 export const modalities = [
   {
     slug: "jiu-jitsu-joao-pessoa", name: "Jiu-Jitsu", title: "Jiu-Jitsu em João Pessoa | ECVO",
-    description: "Treine Jiu-Jitsu na ECVO, no Valentina, em João Pessoa. Aulas às terças e quintas, às 19:00. Fale com a equipe e agende seu primeiro treino.",
-    hero: "Treine Jiu-Jitsu com kimono na ECVO, no Valentina, em João Pessoa. Desenvolva técnica, controle de posições e finalizações, com aulas às terças e quintas, às 19:00.",
-    audiences: ["Quem quer começar no Jiu-Jitsu com orientação desde os fundamentos.", "Praticantes que buscam aprofundar técnica, posições e leitura de jogo.", "Pessoas que querem incluir uma prática de luta agarrada na rotina de treino.", "Alunos interessados em evolução esportiva, respeitando o próprio momento."],
+    description: "Jiu-Jitsu na ECVO, no Valentina, em João Pessoa. Às terças e quintas, Jiu-Jitsu Kids às 18:00 e Jiu-Jitsu/NoGi às 19:00.",
+    hero: "Treine Jiu-Jitsu com kimono na ECVO, no Valentina, em João Pessoa. Às terças e quintas, temos Jiu-Jitsu Kids às 18:00 e Jiu-Jitsu/NoGi às 19:00.",
+    audiences: ["Crianças que querem começar no Jiu-Jitsu na turma Kids.", "Quem quer começar no Jiu-Jitsu com orientação desde os fundamentos.", "Praticantes que buscam aprofundar técnica, posições e leitura de jogo.", "Pessoas que querem incluir uma prática de luta agarrada na rotina de treino.", "Alunos interessados em evolução esportiva, respeitando o próprio momento."],
     benefits: [["Controle e técnica", "O treino explora posições, transições, controles e finalizações com progressão."], ["Coordenação", "Movimentações, base e conexão com o parceiro ajudam a desenvolver consciência corporal."], ["Disciplina no tatame", "A prática valoriza atenção, respeito ao parceiro e constância no aprendizado."]],
+    teacherIds: ["ewerton"],
     scheduleSlugs: ["jiu-jitsu-joao-pessoa"],
     method: "O Jiu-Jitsu com kimono explora posições, transições, controles e finalizações. O treino valoriza técnica, disciplina e respeito ao parceiro, com progressão nos fundamentos.",
-    firstTraining: ["Escolha entre terça e quinta, às 19:00.", "Agende pelo WhatsApp e diga que quer conhecer o Jiu-Jitsu.", "Fale com a equipe sobre roupas e equipamentos antes da aula.", "Participe do treino com atenção aos fundamentos e respeito ao parceiro."],
+    firstTraining: ["Escolha terça ou quinta, às 18:00 para Jiu-Jitsu Kids ou às 19:00 para Jiu-Jitsu/NoGi.", "Agende pelo WhatsApp e diga qual turma quer conhecer.", "Fale com a equipe sobre roupas e equipamentos antes da aula.", "Participe do treino com atenção aos fundamentos e respeito ao parceiro."],
     related: ["nogi-joao-pessoa", "mma-joao-pessoa"],
-    faq: [["Posso começar Jiu-Jitsu sem experiência?", "Sim. Iniciantes e praticantes podem falar com a equipe, contar seus objetivos e agendar o primeiro treino."], ["Preciso comprar kimono antes da primeira aula?", "Fale com a equipe antes de ir. Ela orienta sobre roupas e equipamentos para o primeiro treino."], ["Qual é a diferença entre Jiu-Jitsu e NoGi?", "No Jiu-Jitsu com kimono, a roupa faz parte das pegadas e controles. No NoGi, a luta acontece sem kimono, com uma dinâmica diferente de movimentação e controle."], ["Quais são os horários?", "As aulas de Jiu-Jitsu acontecem às terças e quintas, às 19:00. Fale com a equipe pelo WhatsApp para agendar o primeiro treino."]],
+    faq: [["Posso começar Jiu-Jitsu sem experiência?", "Sim. Iniciantes e praticantes podem falar com a equipe, contar seus objetivos e agendar o primeiro treino."], ["Preciso comprar kimono antes da primeira aula?", "Fale com a equipe antes de ir. Ela orienta sobre roupas e equipamentos para o primeiro treino."], ["Qual é a diferença entre Jiu-Jitsu e NoGi?", "No Jiu-Jitsu com kimono, a roupa faz parte das pegadas e controles. No NoGi, a luta acontece sem kimono, com uma dinâmica diferente de movimentação e controle."], ["Quais são os horários?", "Às terças e quintas, Jiu-Jitsu Kids às 18:00 e Jiu-Jitsu/NoGi às 19:00. Fale com a equipe pelo WhatsApp para agendar o primeiro treino."]],
   },
   {
     slug: "nogi-joao-pessoa", name: "NoGi", title: "NoGi em João Pessoa | ECVO",
