@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { modalities, schedule, site, teachers } from "../data/ecvo-content.mjs";
+import { modalities, monthlyPromotion, schedule, site, teachers } from "../data/ecvo-content.mjs";
 import { renderFontHead } from "./render-performance-head.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -221,6 +221,19 @@ ${renderRelated(modality)}
 `;
 }
 
+function renderOffer(modality) {
+  if (!modality.showMonthlyPromotion) return "";
+  const neighborhoods = modality.nearbyNeighborhoods?.length
+    ? ` A ECVO fica no ${site.neighborhood}, com acesso para quem vem de ${modality.nearbyNeighborhoods.join(", ")} e bairros próximos.`
+    : "";
+  return `      <section class="section modality-content" aria-labelledby="preco-title">
+        <div><p class="eyebrow">Preço e benefício</p><h2 id="preco-title">Quanto custa treinar ${escapeHtml(modality.name)} na ECVO.</h2></div>
+        <div class="modality-points"><article><h3>Mensalidade promocional</h3><p>${escapeHtml(monthlyPromotion.headline)}: de R$ ${monthlyPromotion.basePrice} por <strong>R$ ${monthlyPromotion.promotionalPrice} por mês</strong>. ${escapeHtml(monthlyPromotion.condition)}</p></article><article><h3>Wellhub e TotalPass</h3><p>A ECVO aceita <a href="/wellhub-joao-pessoa/">Wellhub (antigo Gympass)</a> e <a href="/totalpass-joao-pessoa/">TotalPass</a>. Confirme com a equipe a disponibilidade da modalidade e as condições do seu plano antes de ir para a aula.</p></article><article><h3>Perto de você</h3><p>Procura aula de ${escapeHtml(modality.name)} perto de você em João Pessoa?${escapeHtml(neighborhoods)}</p></article></div>
+      </section>
+
+`;
+}
+
 function renderPage(modality) {
   if (modality.independentTeacher) return renderIndependentTeacherPage(modality);
   const url = pageUrl(modality.slug);
@@ -237,7 +250,10 @@ function renderPage(modality) {
       serviceType: modality.name,
       description: modality.description,
       provider: { "@id": `${site.url}/#localbusiness` },
-      areaServed: { "@type": "City", name: site.locality },
+      areaServed: modality.nearbyNeighborhoods?.length
+        ? [{ "@type": "City", name: site.locality }, ...modality.nearbyNeighborhoods.map((name) => ({ "@type": "Place", name: `${name}, ${site.locality}` }))]
+        : { "@type": "City", name: site.locality },
+      ...(modality.showMonthlyPromotion ? { offers: { "@type": "Offer", price: monthlyPromotion.promotionalPrice, priceCurrency: "BRL", description: monthlyPromotion.condition, url } } : {}),
       url,
     }]),
     {
@@ -314,7 +330,7 @@ ${renderHeroImage(modality)}        <p class="eyebrow"><span class="pulse"></spa
         <ol>${modality.firstTraining.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
       </section>
 
-${renderSchedule(modality)}
+${renderOffer(modality)}${renderSchedule(modality)}
       <section class="section modality-method" aria-labelledby="metodo-title">
         <div><p class="eyebrow">Estrutura e metodologia</p><h2 id="metodo-title">${modality.interestOnly ? "Conheça a proposta da modalidade." : "Treino técnico com acompanhamento."}</h2></div>
         <p class="method-intro">${escapeHtml(modality.method)}</p>
