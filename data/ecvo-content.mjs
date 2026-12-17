@@ -22,11 +22,13 @@ export const site = {
   logo: "/assets/logo-ecvo-principal.png",
 };
 
+const promotionalMonthlyPrice = 100;
+
 export const monthlyPromotion = {
   headline: "Promoção por tempo limitado",
   basePrice: 120,
-  promotionalPrice: 100,
-  condition: "Condição promocional: mensalidade de R$ 100 para quem mantiver o pagamento em dia.",
+  promotionalPrice: promotionalMonthlyPrice,
+  condition: `Condição promocional: mensalidade de R$ ${promotionalMonthlyPrice} para quem mantiver o pagamento em dia.`,
 };
 
 export const storePromotion = {
@@ -155,7 +157,7 @@ const firstTraining = [
 export const modalities = [
   {
     slug: "jiu-jitsu-joao-pessoa", name: "Jiu-Jitsu", title: "Jiu-Jitsu em João Pessoa | ECVO",
-    description: "Jiu-Jitsu em João Pessoa, no Valentina: terças e quintas às 19:00, mensalidade promocional de R$ 100 e treino com Wellhub ou TotalPass. Agende o primeiro treino.",
+    description: `Jiu-Jitsu em João Pessoa, no Valentina: terças e quintas às 19:00, mensalidade promocional de R$ ${monthlyPromotion.promotionalPrice} e treino com Wellhub ou TotalPass. Agende o primeiro treino.`,
     hero: "Treine Jiu-Jitsu com kimono na ECVO, no Valentina, em João Pessoa, perto de Gramame, Mangabeira e Paratibe. Às terças e quintas, temos Jiu-Jitsu Kids às 18:00 e Jiu-Jitsu/NoGi às 19:00.",
     showMonthlyPromotion: true,
     nearbyNeighborhoods: ["Gramame", "Mangabeira", "Paratibe"],
@@ -166,7 +168,7 @@ export const modalities = [
     method: "O Jiu-Jitsu com kimono explora posições, transições, controles e finalizações. O treino valoriza técnica, disciplina e respeito ao parceiro, com progressão nos fundamentos.",
     firstTraining: ["Escolha terça ou quinta, às 18:00 para Jiu-Jitsu Kids ou às 19:00 para Jiu-Jitsu/NoGi.", "Agende pelo WhatsApp e diga qual turma quer conhecer.", "Fale com a equipe sobre roupas e equipamentos antes da aula.", "Participe do treino com atenção aos fundamentos e respeito ao parceiro."],
     related: ["nogi-joao-pessoa", "mma-joao-pessoa"],
-    faq: [["Posso começar Jiu-Jitsu sem experiência?", "Sim. Iniciantes e praticantes podem falar com a equipe, contar seus objetivos e agendar o primeiro treino."], ["Preciso comprar kimono antes da primeira aula?", "Fale com a equipe antes de ir. Ela orienta sobre roupas e equipamentos para o primeiro treino."], ["Qual é a diferença entre Jiu-Jitsu e NoGi?", "No Jiu-Jitsu com kimono, a roupa faz parte das pegadas e controles. No NoGi, a luta acontece sem kimono, com uma dinâmica diferente de movimentação e controle."], ["Quais são os horários?", "Às terças e quintas, Jiu-Jitsu Kids às 18:00 e Jiu-Jitsu/NoGi às 19:00. Fale com a equipe pelo WhatsApp para agendar o primeiro treino."], ["Quanto custa treinar Jiu-Jitsu na ECVO?", "A mensalidade está em promoção por tempo limitado: de R$ 120 por R$ 100 por mês, para quem mantiver o pagamento em dia. Confirme as condições atuais com a equipe pelo WhatsApp."], ["Posso treinar Jiu-Jitsu com Wellhub ou TotalPass?", "A ECVO aceita Wellhub (antigo Gympass) e TotalPass. Fale com a equipe para confirmar a disponibilidade da modalidade e as condições do seu plano antes de ir para a aula."], ["Onde fica a aula de Jiu-Jitsu da ECVO?", "No Valentina, em João Pessoa, na Rua Funcionário Publico Paulo Antônio Bastos Portela, 144, ao lado do Instituto Educacional Sucesso, com acesso para quem vem de Gramame, Mangabeira, Paratibe e bairros próximos."]],
+    faq: [["Posso começar Jiu-Jitsu sem experiência?", "Sim. Iniciantes e praticantes podem falar com a equipe, contar seus objetivos e agendar o primeiro treino."], ["Preciso comprar kimono antes da primeira aula?", "Fale com a equipe antes de ir. Ela orienta sobre roupas e equipamentos para o primeiro treino."], ["Qual é a diferença entre Jiu-Jitsu e NoGi?", "No Jiu-Jitsu com kimono, a roupa faz parte das pegadas e controles. No NoGi, a luta acontece sem kimono, com uma dinâmica diferente de movimentação e controle."], ["Quais são os horários?", "Às terças e quintas, Jiu-Jitsu Kids às 18:00 e Jiu-Jitsu/NoGi às 19:00. Fale com a equipe pelo WhatsApp para agendar o primeiro treino."], ["Quanto custa treinar Jiu-Jitsu na ECVO?", `A mensalidade está em promoção por tempo limitado: de R$ ${monthlyPromotion.basePrice} por R$ ${monthlyPromotion.promotionalPrice} por mês, para quem mantiver o pagamento em dia. Confirme as condições atuais com a equipe pelo WhatsApp.`], ["Posso treinar Jiu-Jitsu com Wellhub ou TotalPass?", "A ECVO aceita Wellhub (antigo Gympass) e TotalPass. Fale com a equipe para confirmar a disponibilidade da modalidade e as condições do seu plano antes de ir para a aula."], ["Onde fica a aula de Jiu-Jitsu da ECVO?", "No Valentina, em João Pessoa, na Rua Funcionário Publico Paulo Antônio Bastos Portela, 144, ao lado do Instituto Educacional Sucesso, com acesso para quem vem de Gramame, Mangabeira, Paratibe e bairros próximos."]],
   },
   {
     slug: "nogi-joao-pessoa", name: "NoGi", title: "NoGi em João Pessoa | ECVO",
